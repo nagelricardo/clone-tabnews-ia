@@ -1,0 +1,67 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #30243f;
+  background: #f3ebff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-height: 100svh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: radial-gradient(ellipse at 50% 25%, #fbf7ff, #e9dafa);
+}
+
+main {
+  width: min(100%, 38rem);
+  padding: clamp(2rem, 8vw, 4.5rem) clamp(1.25rem, 6vw, 3rem);
+  text-align: center;
+  background: #fffdf9;
+  border: 1px solid #e6d8f1;
+  border-radius: 28px;
+  box-shadow: 0 12px 0 #dbc7ed, 0 24px 60px #51327718;
+}
+
+h1 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: clamp(2rem, 8vw, 3.65rem);
+  line-height: 1.05;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+
+p {
+  margin: 1.25rem 0;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.total {
+  padding-top: 1rem;
+  border-top: 1px solid #e6d8f1;
+}
+
+.total strong {
+  display: block;
+  color: #522a80;
+  font-size: 2rem;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+a {
+  display: inline-block;
+  padding: .75rem 1.125rem;
+  border-radius: 12px;
+  background: #522a80;
+  color: #fff;
+  font-weight: 700;
+}
+
+a:hover { background: #412065; }
+a:focus-visible { outline: 3px solid #522a80; outline-offset: 4px; }
