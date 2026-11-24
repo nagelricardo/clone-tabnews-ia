@@ -15,7 +15,10 @@ export default function ContentTotal() {
       try {
         const response = await fetch('/api/tabnews-total', {
           cache: 'no-store',
-          signal: AbortSignal.any([controller.signal, AbortSignal.timeout(8000)]),
+          signal: AbortSignal.any([
+            controller.signal,
+            AbortSignal.timeout(8000),
+          ]),
         })
         const header = response.headers.get('x-pagination-total-rows')
         if (!response.ok || !header || !/^\d+$/.test(header)) {
@@ -36,8 +39,13 @@ export default function ContentTotal() {
 
   return (
     <p className="total" role="status">
-      {total === null ? countMessage : (
-        <><strong>{formatTotal.format(total)}</strong> conteúdos publicados no TabNews</>
+      {total === null ? (
+        countMessage
+      ) : (
+        <>
+          <strong>{formatTotal.format(total)}</strong> conteúdos publicados no
+          TabNews
+        </>
       )}
     </p>
   )

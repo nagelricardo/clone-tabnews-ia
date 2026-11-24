@@ -10,11 +10,15 @@ const contentTypes = {
 }
 
 const assets = {}
-for (const file of ['index.html', '404.html', ...(
-  await readdir('out/_next/static', { recursive: true, withFileTypes: true })
-).filter((entry) => entry.isFile()).map((entry) =>
-  `${entry.parentPath}/${entry.name}`.slice('out/'.length),
-)]) {
+for (const file of [
+  'index.html',
+  '404.html',
+  ...(
+    await readdir('out/_next/static', { recursive: true, withFileTypes: true })
+  )
+    .filter((entry) => entry.isFile())
+    .map((entry) => `${entry.parentPath}/${entry.name}`.slice('out/'.length)),
+]) {
   assets[`/${file}`] = {
     body: (await readFile(`out/${file}`)).toString('base64'),
     type: contentTypes[extname(file)] ?? 'application/octet-stream',
@@ -23,8 +27,11 @@ for (const file of ['index.html', '404.html', ...(
 
 const worker = await readFile(new URL('./worker.mjs', import.meta.url), 'utf8')
 await mkdir('dist/server', { recursive: true })
-await writeFile('dist/server/index.js', [
-  `const assets = ${JSON.stringify(assets)}`,
-  `const totalApiUrl = ${JSON.stringify(totalApiUrl)}`,
-  worker,
-].join('\n'))
+await writeFile(
+  'dist/server/index.js',
+  [
+    `const assets = ${JSON.stringify(assets)}`,
+    `const totalApiUrl = ${JSON.stringify(totalApiUrl)}`,
+    worker,
+  ].join('\n'),
+)
