@@ -6,7 +6,15 @@
     "build": "next build && node scripts/build-worker.mjs",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{js,jsx,cjs,mjs,ts,tsx,cts,mts}": [
+      "eslint",
+      "prettier --check"
+    ],
+    "!(*.{js,jsx,cjs,mjs,ts,tsx,cts,mts})": "prettier --check --ignore-unknown"
   },
   "dependencies": {
     "next": "16.2.12",
@@ -18,6 +26,8 @@
     "eslint": "9.39.5",
     "eslint-config-next": "16.2.12",
     "eslint-config-prettier": "10.1.8",
+    "husky": "9.1.7",
+    "lint-staged": "17.6.3",
     "prettier": "3.10.1"
   }
 }
