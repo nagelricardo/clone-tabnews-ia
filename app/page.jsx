@@ -5,7 +5,7 @@ export default function HomePage() {
   return (
     <main>
       <Celebration />
-      <h1>Em Manutenção</h1>
+      <h1>Em Construção</h1>
       <p>
         Estamos neste exato momento reconstruindo o TabNews, um lugar na
         internet para quem trabalha com tecnologia e precisa consumir conteúdos
