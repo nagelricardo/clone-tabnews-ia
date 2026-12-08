@@ -1,4 +1,4 @@
-name: Code quality
+name: Qualidade do código
 
 on: pull_request
 
@@ -6,25 +6,37 @@ permissions:
   contents: read
 
 jobs:
-  quality:
+  verificacoes:
+    name: ${{ matrix.verificacao.nome }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        verificacao:
+          - nome: ESLint
+            script: lint
+          - nome: Prettier
+            script: format:check
+          - nome: Vitest
+            script: test
+    env:
+      HUSKY: '0'
     steps:
-      - uses: actions/checkout@v7.0.1
+      - name: Baixar o código
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v7.2.0
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v7.2.0
         with:
-          node-version: 24
+          node-version: '24'
           cache: npm
-      - run: npm ci
-        id: install
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Executar ${{ matrix.verificacao.nome }}
         env:
-          HUSKY: '0'
-      - name: ESLint
-        run: npm run lint
-      - name: Prettier
-        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: npm run format:check
-      - name: Vitest
-        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: npm test
+          NPM_SCRIPT: ${{ matrix.verificacao.script }}
+        run: npm run "$NPM_SCRIPT"
