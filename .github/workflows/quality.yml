@@ -36,6 +36,12 @@ jobs:
       - name: Instalar dependências
         run: npm ci
 
+      - name: Iniciar PostgreSQL para os testes E2E
+        if: matrix.verificacao.script == 'test'
+        run: |
+          printf 'POSTGRES_USER=tabnews\nPOSTGRES_PASSWORD=tabnews_ci\nPOSTGRES_DB=tabnews\n' > .env.development
+          docker compose up -d --wait
+
       - name: Executar ${{ matrix.verificacao.nome }}
         env:
           NPM_SCRIPT: ${{ matrix.verificacao.script }}
