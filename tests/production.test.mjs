@@ -48,11 +48,6 @@ test('um endereço inexistente retorna 404', async () => {
   expect(response.status).toBe(404)
 })
 
-test('consulta a rota de status sem assertion', async () => {
-  const response = await fetch(`${baseUrl}/api/v1/status`)
-  await response.json()
-})
-
 test('a rota de status retorna a hora atual e as conexões reais do PostgreSQL', async () => {
   const url = `${baseUrl}/api/v1/status`
   const baseline = await fetch(url)
