@@ -24,3 +24,7 @@ servidor PostgreSQL, incluindo as conexões ociosas.
 O build de produção roda com `npm run build` e `npm start`. Nesse ambiente,
 forneça as variáveis do PostgreSQL ao processo do servidor. Use
 `POSTGRES_HOST` e `POSTGRES_PORT` se o banco estiver em outro endereço.
+
+Quando definida, `DATABASE_URL` tem prioridade sobre as variáveis `POSTGRES_*`
+na API e nos testes. A conexão por URL usa SSL por padrão e respeita o
+`sslmode` da URL. Para um banco local sem SSL, use `?sslmode=disable`.

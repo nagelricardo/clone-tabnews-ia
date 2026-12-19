@@ -4,6 +4,7 @@ import { createServer } from 'node:http'
 import next from 'next'
 import { Client } from 'pg'
 import { afterAll, beforeAll, expect, test } from 'vitest'
+import { databaseConfig } from '../infra/database.mjs'
 
 if (existsSync('.env.development')) process.loadEnvFile('.env.development')
 
@@ -54,14 +55,7 @@ test('a rota de status retorna a hora atual e as conexões reais do PostgreSQL',
   expect(baseline.status).toBe(200)
   const { dependencies } = await baseline.json()
 
-  const client = new Client({
-    host: process.env.POSTGRES_HOST ?? '127.0.0.1',
-    port: Number(process.env.POSTGRES_PORT ?? 5432),
-    user: process.env.POSTGRES_USER,
-    password: process.env.POSTGRES_PASSWORD,
-    database: process.env.POSTGRES_DB,
-    connectionTimeoutMillis: 5000,
-  })
+  const client = new Client(databaseConfig())
   try {
     await client.connect()
     const version = await client.query('SHOW server_version')
