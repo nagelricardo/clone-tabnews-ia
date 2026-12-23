@@ -1,3 +1,5 @@
+/* global assets, totalApiUrl */
+
 async function serveTotal() {
   const headers = new Headers({ 'Cache-Control': 'no-store' })
   try {
